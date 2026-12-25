@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "name": "Contributor Welcome Path",
+      "owner": "Mona Patel",
+      "status": "On track",
+      "recentActivity": "Updated the first-contribution guide today",
+      "priority": "High",
+      "summary": "Make it easier for new contributors to find a task and open their first pull request."
+    },
+    {
+      "name": "Community Office Hours",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "recentActivity": "Scheduling check-in moved to Thursday",
+      "priority": "Medium",
+      "summary": "Create a welcoming, repeatable space for contributors to ask questions and share progress."
+    },
+    {
+      "name": "Documentation Refresh",
+      "owner": "Avery Chen",
+      "status": "In progress",
+      "recentActivity": "Reviewed the setup instructions this week",
+      "priority": "Medium",
+      "summary": "Clarify setup and contribution guidance so the project is easier to understand and maintain."
+    },
+    {
+      "name": "Issue Triage Toolkit",
+      "owner": "Sam Rivera",
+      "status": "Blocked",
+      "recentActivity": "Waiting on label taxonomy feedback",
+      "priority": "High",
+      "summary": "Help maintainers sort incoming issues consistently and make next steps clearer for contributors."
+    },
+    {
+      "name": "Release Notes Workflow",
+      "owner": "Taylor Brooks",
+      "status": "Complete",
+      "recentActivity": "Published the updated release checklist",
+      "priority": "Low",
+      "summary": "Document a lightweight release-notes process that recognizes contributions across the team."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fb">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="page-header">
+        <p class="eyebrow">TEAM OVERVIEW</p>
+        <h1>Project Pulse</h1>
+        <p class="page-description">A clear view of what’s moving, who’s leading, and where help is needed.</p>
+      </header>
+
+      <section class="dashboard" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2 id="projects-heading">Projects</h2>
+          </div>
+          <p class="section-note">A snapshot of the team’s active work</p>
+        </div>
+        <p id="loading-message" class="state-message" role="status">Loading projects…</p>
+        <p id="error-message" class="state-message state-message--error" role="alert" hidden>
+          Projects couldn’t be loaded. Please try again later.
+        </p>
+        <p id="empty-message" class="state-message" hidden>No projects to show right now.</p>
+        <div id="project-list" class="project-list" aria-live="polite" aria-busy="true"></div>
+      </section>
+    </main>
+    <script>
+      const projectList = document.querySelector("#project-list");
+      const loadingMessage = document.querySelector("#loading-message");
+      const errorMessage = document.querySelector("#error-message");
+      const emptyMessage = document.querySelector("#empty-message");
+
+      const textValue = (value) => String(value ?? "");
+
+      function createDetail(label, value) {
+        const detail = document.createElement("p");
+        detail.className = "project-detail";
+        const detailLabel = document.createElement("span");
+        detailLabel.className = "detail-label";
+        detailLabel.textContent = `${label}: `;
+        detail.append(detailLabel, document.createTextNode(textValue(value)));
+        return detail;
+      }
+
+      function createProjectCard(project) {
+        const article = document.createElement("article");
+        article.className = "project-card";
+
+        const header = document.createElement("div");
+        header.className = "project-card__header";
+
+        const name = document.createElement("h3");
+        name.className = "project-name";
+        name.textContent = textValue(project.name);
+
+        const status = document.createElement("span");
+        status.className = "status-badge";
+        status.textContent = textValue(project.status);
+        status.dataset.status = textValue(project.status).trim().toLowerCase();
+        header.append(name, status);
+
+        const priority = createDetail("Priority", project.priority);
+        priority.classList.add("priority-detail");
+        priority.dataset.priority = textValue(project.priority).trim().toLowerCase();
+
+        const summary = document.createElement("p");
+        summary.className = "project-summary";
+        summary.textContent = textValue(project.summary);
+
+        const metadata = document.createElement("div");
+        metadata.className = "project-metadata";
+        metadata.append(
+          createDetail("Owner", project.owner),
+          createDetail("Recent activity", project.recentActivity),
+        );
+
+        article.append(header, priority, summary, metadata);
+        return article;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error("Project data request failed");
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error("Project data has an invalid format");
+          }
+
+          if (data.projects.length === 0) {
+            emptyMessage.hidden = false;
+            return;
+          }
+
+          projectList.replaceChildren(...data.projects.map(createProjectCard));
+        } catch (error) {
+          console.error("Failed to load project data:", error);
+          errorMessage.hidden = false;
+        } finally {
+          loadingMessage.hidden = true;
+          projectList.setAttribute("aria-busy", "false");
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>
